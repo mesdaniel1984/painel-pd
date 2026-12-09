@@ -92,6 +92,17 @@
   .lic-views button{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:var(--font);color:var(--muted)}
   .lic-views button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
   .lic-board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+  .lic-guia{margin-top:28px;border-top:1px solid var(--border);padding-top:18px}
+  .lic-gh{font-size:15px;color:#1e2435;margin-bottom:6px}
+  .lic-lead{color:var(--muted);margin:0 0 12px;max-width:80ch;font-size:12px}
+  .lic-gt td{font-size:12px;vertical-align:top}
+  .lic-gt td:first-child{white-space:nowrap}
+  .lic-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:20px}
+  .lic-cols h3{font-size:13px;margin:0 0 6px;color:#1e2435}
+  .lic-cols ol,.lic-cols ul{margin:0;padding-left:20px;color:var(--muted);font-size:12px}
+  .lic-cols li{margin-bottom:5px}.lic-cols li b{color:var(--text)}
+  .lic-hint{margin:0 0 10px;font-size:12px;color:var(--muted)}
+  .lic-nav{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 11px;cursor:pointer;font-family:var(--font);color:var(--muted)}
   .lic-board[hidden],#lic-lista[hidden]{display:none}
   .lic-col{flex:0 0 220px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;min-height:120px}
   .lic-col.over{outline:2px dashed var(--accent)}
@@ -348,9 +359,39 @@
   <div class="section-header"><div class="section-icon" style="background:rgba(26,63,170,.15)">🏛️</div><div><div class="section-title">Produtos de Licitação</div><div class="section-desc">Etapa, TAG regulatória (regras conferidas em 08/12/2026) e custo-alvo de cada produto de edital</div></div></div>
   <div class="lic-figs" id="lic-figs"></div>
   <div class="lic-chips" id="lic-chips"></div>
-  <div class="filter-row"><input class="search-box" id="lic-busca" placeholder="Buscar produto, responsável, órgão, marca..." oninput="licSetQ(this.value)"><div class="lic-views"><button id="lic-v-quadro" onclick="licSetView('quadro')">Quadro</button><button id="lic-v-lista" onclick="licSetView('lista')">Lista</button></div><button class="btn-save" onclick="licOpen(null)">+ Novo produto</button></div>
+  <div class="filter-row"><input class="search-box" id="lic-busca" placeholder="Buscar produto, responsável, órgão, marca..." oninput="licSetQ(this.value)"><div class="lic-views"><button id="lic-v-quadro" onclick="licSetView('quadro')">Quadro</button><button id="lic-v-lista" onclick="licSetView('lista')">Lista</button></div><button class="lic-nav" onclick="licClear()">Limpar filtros</button><button class="lic-nav" id="lic-prev" onclick="licStep(-1)" aria-label="Etapas anteriores">‹</button><button class="lic-nav" id="lic-next" onclick="licStep(1)" aria-label="Próximas etapas">›</button><button class="btn-save" onclick="licOpen(null)">+ Novo produto</button></div>
+  <p class="lic-hint" id="lic-hint">Arraste um card com o mouse até outra etapa: a mudança é salva e entra no histórico do produto.</p>
   <div class="lic-board" id="lic-board"></div>
   <div class="table-wrap" id="lic-lista" hidden></div>
+<div class="lic-guia" id="lic-guia">
+<h3 class="lic-gh">Como cada produto se regulariza</h3>
+<p class="lic-lead">A TAG mostra o caminho até o produto poder ser vendido. Anvisa: RDC 843/2024 e IN 281/2024, com os anexos I e II na redação da IN 368/2025. Produtos de origem animal ficam com o MAPA. Regras conferidas em 08/12/2026.</p>
+<div class="table-wrap"><table class="lic-gt"><thead><tr><th>TAG</th><th>O que entra</th><th>Como e onde</th><th>Base legal</th><th>Atenção</th></tr></thead><tbody>
+<tr><td><span class="lic-pill" style="--c:#991b1b">Registro Anvisa</span></td><td>Fórmulas infantis (lactentes, seguimento, necessidades dietoterápicas), fórmula para recém-nascido de alto risco, fórmula para erros inatos do metabolismo, fórmulas e módulos para nutrição enteral.</td><td>Petição de registro na Anvisa, com dossiê. Só vende depois do deferimento publicado.</td><td>IN 281/2024, Anexo I; RDC 43, 44 e 45/2011; RDC 21/2015; RDC 460/2020</td><td>Caminho mais longo: o prazo de análise entra na viabilidade.</td></tr>
+<tr><td><span class="lic-pill" style="--c:#6b21a8">Notificação Anvisa</span></td><td>Suplementos alimentares, alimentos para controle de peso, alimentos com alegação funcional ou de saúde, alimentos de transição e à base de cereais para lactentes e crianças de primeira infância.</td><td>Notificação eletrônica na Anvisa antes de vender. Sem análise prévia, mas a Anvisa pode avaliar a qualquer tempo.</td><td>IN 281/2024, Anexo II; RDC 243/2018 + IN 28/2018; RDC 715/2022; RDC 990/2025</td><td>Transição encerrada em 01/09/2026: sem notificação, não pode vender. Pôr alegação funcional num produto do Anexo III o traz para cá.</td></tr>
+<tr><td><span class="lic-pill" style="--c:#1a3faa">Comunicado VISA</span></td><td>Demais industrializados: cacau e achocolatado, dietas com restrição de nutrientes ou controle de açúcares, cereais e farinhas, café e chás, misturas para preparo e alimentos prontos, óleos vegetais.</td><td>Comunicado de início de fabricação à vigilância sanitária do estado ou do município, antes de vender.</td><td>IN 281/2024, Anexo III; RDC 711, 715, 716, 719 e 723/2022</td><td>O produto continua obrigado a cumprir a norma sanitária da sua categoria.</td></tr>
+<tr><td><span class="lic-pill" style="--c:#166534">Registro MAPA</span></td><td>Produtos de origem animal: leite em pó, composto lácteo, bebida láctea, soro de leite, queijos, manteiga.</td><td>Estabelecimento no SIF (ou SIE/SIM com adesão ao SISBI-POA, para vender a outros estados) e registro do produto e do rótulo no MAPA.</td><td>Portaria SDA/MAPA 1.717/2026 (composto lácteo); Portaria SDA/MAPA 1.174/2024 (bebida láctea)</td><td>Fora da RDC 843/2024. Composto lácteo: novo regulamento de 01/12/2026, com 365 dias para adequação.</td></tr>
+<tr><td><span class="lic-pill" style="--c:#92400e">A definir</span></td><td>Produto sem categoria clara ou que pode cair em mais de uma: espessante para disfagia, “leite” para idosos ou crianças.</td><td>Pedir parecer de enquadramento antes de investir em formulação e rótulo.</td><td>—</td><td>A Anvisa discute em 2026 uma regra para alimentos para fins médicos.</td></tr>
+<tr><td><span class="lic-pill" style="--c:#475569">Dispensado</span></td><td>Matérias-primas, alimentos in natura, ingredientes de uso exclusivo industrial.</td><td>Sem regularização no SNVS; boas práticas e licença sanitária continuam valendo.</td><td>IN 281/2024, Anexo IV</td><td>Raro em licitação, porque o produto chega ao consumidor final.</td></tr>
+</tbody></table></div>
+<div class="lic-cols">
+<div><h3>Etapas</h3><ol>
+<li><b>Triagem do edital:</b> especificação, quantidade e preço de referência; vale estudar?</li>
+<li><b>Viabilidade:</b> TAG regulatória, custo-alvo, insumos e se a linha (ou a nova planta) comporta.</li>
+<li><b>Formulação/protótipo:</b> formulações e protótipos de bancada.</li>
+<li><b>Testes e análises:</b> físico-química, microbiologia, sensorial, estabilidade e comparação com o edital.</li>
+<li><b>Rotulagem e regularização:</b> rótulo, tabela nutricional e registro, notificação ou comunicado.</li>
+<li><b>Lote piloto:</b> escala industrial, ajuste de processo e amostra para o órgão.</li>
+<li><b>Concluído:</b> pronto para cotar e fornecer.</li>
+</ol></div>
+<div><h3>Status</h3><ul>
+<li><b>Em andamento:</b> o produto está passando pelas etapas.</li>
+<li><b>Aprovado:</b> desenvolvimento aprovado; segue para cotação e produção.</li>
+<li><b>Pausado:</b> parado por algo que pode ser resolvido (insumo, custo, prioridade, parecer). O motivo é obrigatório.</li>
+<li><b>Não aprovado:</b> descartado por inviabilidade técnica, regulatória ou econômica. O motivo é obrigatório.</li>
+</ul></div>
+</div>
+</div>
 </div>
 
 </div><!-- /content -->
@@ -1008,6 +1049,8 @@ function licShown() {
   return licData().filter(r => (!licTag || r.tag===licTag) && (licSt===null || (r.status||'')===licSt) &&
     (!q || [r.nome,r.descricao,r.responsavel,r.origem,r.marca,r.proximo].join(' ').toLowerCase().includes(q)));
 }
+function licClear() { licTag = null; licSt = null; licQ = ''; document.getElementById('lic-busca').value = ''; licRender(licData()); }
+function licStep(d) { const b = document.getElementById('lic-board'), c = b.querySelector('.lic-col'); b.scrollBy({left: d*((c ? c.offsetWidth : 220)+12), behavior:'smooth'}); }
 function licSetQ(v) { licQ = v; licRender(licData()); }
 function licSetView(v) { licView = v; try { localStorage.setItem('pd-lic-ui', JSON.stringify({view:v})); } catch(e) {} licRender(licData()); }
 
@@ -1033,6 +1076,7 @@ function licRender(data) {
     `<button class="lic-chip${licTag===k?' on':''}" data-tag="${k}" style="--c:${c}"><i></i>${licEsc(l)}<em>${all.filter(r=>r.tag===k).length}</em></button>`).join('');
   const list = licShown(), qd = licView==='quadro';
   document.getElementById('lic-board').hidden = !qd; document.getElementById('lic-lista').hidden = qd;
+  ['lic-hint','lic-prev','lic-next'].forEach(id => { document.getElementById(id).hidden = !qd; });
   document.getElementById('lic-v-quadro').classList.toggle('on', qd); document.getElementById('lic-v-lista').classList.toggle('on', !qd);
   if (qd) {
     document.getElementById('lic-board').innerHTML = LIC_ETAPAS.map((nome,i) => {
