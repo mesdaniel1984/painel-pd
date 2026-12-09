@@ -77,6 +77,41 @@
   .tab-count{background:var(--surface2);color:var(--muted);border-radius:10px;padding:1px 6px;font-size:10px}
   .tab-btn.active .tab-count{background:rgba(30,63,170,.15);color:#1a3faa}
 
+
+  /* LICITAÇÕES */
+  .lic-figs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .lic-fig{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 14px;cursor:pointer;font-family:var(--font);font-size:11px;color:var(--muted);text-align:left;min-width:96px}
+  .lic-fig b{display:block;font-size:20px;color:#1e2435;letter-spacing:-.5px}
+  .lic-fig.on{border-color:var(--accent);background:rgba(26,63,170,.08)}
+  .lic-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .lic-chip{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 11px;font-size:11px;cursor:pointer;font-family:var(--font);color:var(--text);display:flex;align-items:center;gap:6px}
+  .lic-chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+  .lic-chip em{font-style:normal;color:var(--muted)}
+  .lic-chip.on{border-color:var(--c);background:var(--surface2);font-weight:700}
+  .lic-views{display:flex;gap:6px}
+  .lic-views button{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:var(--font);color:var(--muted)}
+  .lic-views button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .lic-board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+  .lic-board[hidden],#lic-lista[hidden]{display:none}
+  .lic-col{flex:0 0 220px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;min-height:120px}
+  .lic-col.over{outline:2px dashed var(--accent)}
+  .lic-col h4{font-size:12px;color:#1e2435;margin-bottom:2px}
+  .lic-col .n{font-size:10px;color:var(--muted);margin-bottom:8px;display:block}
+  .lic-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 10px;margin-bottom:8px;cursor:pointer}
+  .lic-card:hover{border-color:var(--accent)}
+  .lic-card.dragging{opacity:.4}
+  .lic-card h5{font-size:12px;font-weight:700;margin-bottom:6px;word-break:break-word}
+  .lic-pill{display:inline-block;font-size:10px;font-weight:700;border-radius:10px;padding:1px 8px;color:#fff;background:var(--c);margin:0 4px 4px 0}
+  .lic-ref{font-size:10px;color:var(--muted);margin-top:2px}
+  .lic-mot{font-size:10px;color:var(--red);margin-top:4px}
+  .lic-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10px;color:var(--muted)}
+  .lic-adv{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:6px;font-size:10px;padding:2px 7px;cursor:pointer;font-family:var(--font)}
+  .lic-hist{grid-column:1/-1;font-size:11px;color:var(--muted)}
+  .lic-hist ul{margin:4px 0 0 16px}
+  .lic-ta{min-height:64px;resize:vertical;font-family:var(--font)}
+  .lic-note{grid-column:1/-1;font-size:11px;color:var(--muted)}
+  .lic-err{color:var(--red);font-size:12px;margin-right:auto;align-self:center}
+
   /* CONTENT */
   .content{padding:20px 24px 40px}
   .panel{display:none} .panel.active{display:block}
@@ -239,6 +274,7 @@
   <button class="tab-btn" onclick="showTab(6,this)">🎯 Radar <span class="tab-count" id="tc6">—</span></button>
   <button class="tab-btn" onclick="showTab(7,this)">🧫 Amostras <span class="tab-count" id="tc7">—</span></button>
   <button class="tab-btn" onclick="showTab(8,this)">📋 POPs/ITs <span class="tab-count" id="tc8">—</span></button>
+  <button class="tab-btn" onclick="showTab(9,this)">🏛️ Licitações <span class="tab-count" id="tc9">—</span></button>
 </div>
 
 <div class="content">
@@ -307,6 +343,16 @@
   <div class="table-wrap"><table id="t8"><thead><tr><th>Código</th><th>Nome do Procedimento</th><th>Tipo</th><th>Motivo</th><th>Elaborador</th><th>Revisor/Aprovador</th><th>Etapa Atual</th><th>Prazo</th><th>Ações</th></tr></thead><tbody><tr><td colspan="9" class="table-loading">Carregando...</td></tr></tbody></table><button class="add-row-btn" onclick="openModal('pd_pops_its')">+ Adicionar POP/IT</button></div>
 </div>
 
+<!-- PANEL 9 — LICITAÇÕES -->
+<div class="panel" id="panel9">
+  <div class="section-header"><div class="section-icon" style="background:rgba(26,63,170,.15)">🏛️</div><div><div class="section-title">Produtos de Licitação</div><div class="section-desc">Etapa, TAG regulatória (regras conferidas em 08/12/2026) e custo-alvo de cada produto de edital</div></div></div>
+  <div class="lic-figs" id="lic-figs"></div>
+  <div class="lic-chips" id="lic-chips"></div>
+  <div class="filter-row"><input class="search-box" id="lic-busca" placeholder="Buscar produto, responsável, órgão, marca..." oninput="licSetQ(this.value)"><div class="lic-views"><button id="lic-v-quadro" onclick="licSetView('quadro')">Quadro</button><button id="lic-v-lista" onclick="licSetView('lista')">Lista</button></div><button class="btn-save" onclick="licOpen(null)">+ Novo produto</button></div>
+  <div class="lic-board" id="lic-board"></div>
+  <div class="table-wrap" id="lic-lista" hidden></div>
+</div>
+
 </div><!-- /content -->
 </div><!-- /app -->
 
@@ -318,6 +364,38 @@
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
       <button class="btn-save" id="btn-save" onclick="saveRecord()"><span id="save-label">Salvar</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LICITAÇÕES -->
+<div class="modal-overlay" id="lic-modal">
+  <div class="modal">
+    <div class="modal-title" id="lic-title">Produto de licitação</div>
+    <div class="form-grid">
+      <div class="form-group full"><label>Produto *</label><input class="form-input" id="lic-nome" maxlength="160" autocomplete="off"></div>
+      <div class="form-group"><label>Regularização (TAG)</label><select class="form-select" id="lic-tag"></select></div>
+      <div class="form-group"><label>Responsável</label><input class="form-input" id="lic-responsavel" maxlength="80" autocomplete="off"></div>
+      <div class="form-group"><label>Etapa</label><select class="form-select" id="lic-etapa"></select></div>
+      <div class="form-group"><label>Status</label><select class="form-select" id="lic-status"></select></div>
+      <div class="form-group full"><label>Motivo do status (obrigatório se pausado ou não aprovado)</label><textarea class="form-input lic-ta" id="lic-motivo" maxlength="600"></textarea></div>
+      <div class="form-group full"><label>Descrição / especificação do edital</label><textarea class="form-input lic-ta" id="lic-descricao" maxlength="2000"></textarea></div>
+      <div class="form-group full"><label>Enquadramento regulatório</label><textarea class="form-input lic-ta" id="lic-enquadramento" maxlength="600"></textarea></div>
+      <div class="form-group"><label>Normas de referência</label><input class="form-input" id="lic-normas" maxlength="400" autocomplete="off"></div>
+      <div class="form-group"><label>Origem (edital / órgão)</label><input class="form-input" id="lic-origem" maxlength="300" autocomplete="off"></div>
+      <div class="form-group"><label>Marca de referência</label><input class="form-input" id="lic-marca" maxlength="160" autocomplete="off"></div>
+      <div class="form-group"><label>Preço de referência do edital (R$/kg)</label><input class="form-input" id="lic-preco" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+      <div class="form-group"><label>Custo-alvo (R$/kg)</label><input class="form-input" id="lic-custo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+      <div class="form-group"><label>&nbsp;</label><button class="btn-cancel" type="button" onclick="licCalc()">Calcular pelo preço (45%)</button></div>
+      <div class="lic-note">Sugestão: 45% do preço de referência (25% de tributos, frete e comissão + 30% de margem). Ajuste com a Controladoria.</div>
+      <div class="form-group full"><label>Próximo passo / observações</label><textarea class="form-input lic-ta" id="lic-proximo" maxlength="1500"></textarea></div>
+      <div class="lic-hist" id="lic-hist"></div>
+    </div>
+    <div class="modal-footer">
+      <span class="lic-err" id="lic-err"></span>
+      <button class="btn-cancel" id="lic-del" onclick="licDelete()">Excluir</button>
+      <button class="btn-cancel" onclick="licClose()">Cancelar</button>
+      <button class="btn-save" id="lic-save" onclick="licSave()">Salvar</button>
     </div>
   </div>
 </div>
@@ -415,6 +493,7 @@ async function loadAll() {
     loadTable('pd_radar',null, renderRadarData),
     loadTable('pd_amostras','t7', renderAmostras),
     loadTable('pd_pops_its','t8', renderPops),
+    loadTable('pd_licitacoes',null, licRender),
   ]);
   buildAlerts();
 }
@@ -890,6 +969,181 @@ async function deleteRecord(tblName, id) {
 
 // ── Close modal on overlay ──
 document.getElementById('main-modal').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+
+// ══════════════════════════════════════════════════
+// LICITAÇÕES — controle de produtos de edital (quadro por etapa + lista)
+// ══════════════════════════════════════════════════
+const LIC_ETAPAS = ['Triagem do edital','Viabilidade','Formulação/protótipo','Testes e análises','Rotulagem e regularização','Lote piloto','Concluído'];
+const LIC_TAGS = [['registro','Registro Anvisa','#991b1b'],['notificacao','Notificação Anvisa','#6b21a8'],['comunicado','Comunicado VISA','#1a3faa'],['mapa','Registro MAPA','#166534'],['definir','A definir','#92400e'],['dispensado','Dispensado','#475569']];
+const LIC_STATUS = [['andamento','Em andamento','#1a3faa'],['aprovado','Aprovado','#166534'],['pausado','Pausado','#92400e'],['nao_aprovado','Não aprovado','#991b1b'],['','Sem status','#64748b']];
+const LIC_FATOR = 0.45;
+let licView = 'quadro', licTag = null, licSt = null, licQ = '', licEditing = null, licDragId = null;
+try { const u = JSON.parse(localStorage.getItem('pd-lic-ui')||'{}'); if (u.view==='lista') licView='lista'; } catch(e) {}
+
+const licEsc = v => String(v??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const licEt = v => { const n = Math.floor(Number(v)); return n>=1 && n<=7 ? n : 1; };
+const licTagInfo = k => LIC_TAGS.find(t=>t[0]===k) || ['', 'Sem TAG', '#64748b'];
+const licStInfo = k => LIC_STATUS.find(s=>s[0]===(k||'')) || LIC_STATUS[4];
+const licBrl = n => typeof n==='number' && isFinite(n) ? n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}) : '';
+const licNumIn = n => typeof n==='number' && isFinite(n) ? n.toFixed(2).replace('.',',') : '';
+function licToNum(x) {
+  let t = String(x??'').replace(/R\$|\s/g,''); if (!t) return null;
+  if (t.includes(',')) t = t.replace(/\./g,'').replace(',','.');
+  const n = Number(t); return Number.isFinite(n) && n>=0 ? Math.round(n*100)/100 : NaN;
+}
+const licNum = v => (v===null||v===undefined) ? null : Number(v);
+const licWho = () => (currentUser?.email||'').split('@')[0] || 'usuário';
+const licData = () => dataStore['pd_licitacoes'] || [];
+function licFmt(s) {
+  const m = String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` + (m[4] ? ` ${m[4]}:${m[5]}` : '') : '—';
+}
+const licHist = r => Array.isArray(r?.historico) ? r.historico : [];
+const licEtL = n => `${n}. ${LIC_ETAPAS[n-1]}`;
+const licStOrd = k => { const i = LIC_STATUS.findIndex(s=>s[0]===(k||'')); return i<0 ? 9 : i; };
+const licSort = (a,b) => licStOrd(a.status)-licStOrd(b.status) || String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR');
+function licShown() {
+  const q = licQ.trim().toLowerCase();
+  return licData().filter(r => (!licTag || r.tag===licTag) && (licSt===null || (r.status||'')===licSt) &&
+    (!q || [r.nome,r.descricao,r.responsavel,r.origem,r.marca,r.proximo].join(' ').toLowerCase().includes(q)));
+}
+function licSetQ(v) { licQ = v; licRender(licData()); }
+function licSetView(v) { licView = v; try { localStorage.setItem('pd-lic-ui', JSON.stringify({view:v})); } catch(e) {} licRender(licData()); }
+
+function licCard(r) {
+  const e = licEt(r.etapa), t = licTagInfo(r.tag), st = licStInfo(r.status);
+  const ref = [licNum(r.custo)!==null ? 'Custo-alvo '+licBrl(licNum(r.custo))+'/kg' : '', r.marca ? 'Ref.: '+r.marca : ''].filter(Boolean).join(' · ');
+  const foot = [r.responsavel, r.atualizado_em ? licFmt(r.atualizado_em).slice(0,10) : ''].filter(Boolean).join(' · ');
+  return `<div class="lic-card" draggable="true" data-id="${licEsc(r.id)}"><h5>${licEsc(r.nome)}</h5>
+    <span class="lic-pill" style="--c:${t[2]}">${licEsc(t[1])}</span><span class="lic-pill" style="--c:${st[2]}">${licEsc(st[1])}</span>
+    ${ref ? `<div class="lic-ref">${licEsc(ref)}</div>` : ''}${r.motivo ? `<div class="lic-mot">${licEsc(r.motivo)}</div>` : ''}
+    <div class="lic-foot"><span>${licEsc(foot)}</span>${e<7 ? `<button class="lic-adv" data-adv="${licEsc(r.id)}">Avançar ›</button>` : ''}</div></div>`;
+}
+function licRender(data) {
+  if (data && data !== dataStore['pd_licitacoes']) dataStore['pd_licitacoes'] = data;
+  const all = licData();
+  document.getElementById('tc9').textContent = all.length;
+  const cnt = k => all.filter(r => (r.status||'')===k).length;
+  document.getElementById('lic-figs').innerHTML = [['*','Produtos',all.length], ...LIC_STATUS.map(s=>[s[0],s[1],cnt(s[0])])].map(([k,l,n]) => {
+    const on = k==='*' ? licSt===null : licSt===k;
+    return `<button class="lic-fig${on?' on':''}" data-st="${licEsc(k)}"><b>${n}</b>${licEsc(l)}</button>`;
+  }).join('');
+  document.getElementById('lic-chips').innerHTML = LIC_TAGS.map(([k,l,c]) =>
+    `<button class="lic-chip${licTag===k?' on':''}" data-tag="${k}" style="--c:${c}"><i></i>${licEsc(l)}<em>${all.filter(r=>r.tag===k).length}</em></button>`).join('');
+  const list = licShown(), qd = licView==='quadro';
+  document.getElementById('lic-board').hidden = !qd; document.getElementById('lic-lista').hidden = qd;
+  document.getElementById('lic-v-quadro').classList.toggle('on', qd); document.getElementById('lic-v-lista').classList.toggle('on', !qd);
+  if (qd) {
+    document.getElementById('lic-board').innerHTML = LIC_ETAPAS.map((nome,i) => {
+      const n = i+1, its = list.filter(r=>licEt(r.etapa)===n).sort(licSort);
+      return `<div class="lic-col" data-etapa="${n}"><h4>${n}. ${licEsc(nome)}</h4><span class="n">${its.length} ${its.length===1?'produto':'produtos'}</span>${its.map(licCard).join('')}</div>`;
+    }).join('');
+  } else {
+    const rows = [...list].sort((a,b)=>licEt(a.etapa)-licEt(b.etapa)||licSort(a,b));
+    document.getElementById('lic-lista').innerHTML = rows.length ? `<table><thead><tr><th>Produto</th><th>Regularização</th><th>Etapa</th><th>Status</th><th>Custo-alvo</th><th>Marca de referência</th><th>Motivo</th><th>Responsável</th><th>Atualizado</th></tr></thead><tbody>${rows.map(r => {
+      const t = licTagInfo(r.tag), st = licStInfo(r.status);
+      return `<tr style="cursor:pointer" data-id="${licEsc(r.id)}"><td><strong>${licEsc(r.nome)}</strong></td><td><span class="lic-pill" style="--c:${t[2]}">${licEsc(t[1])}</span></td><td>${licEsc(licEtL(licEt(r.etapa)))}</td><td><span class="lic-pill" style="--c:${st[2]}">${licEsc(st[1])}</span></td><td>${licNum(r.custo)!==null ? licEsc(licBrl(licNum(r.custo)))+'/kg' : ''}</td><td>${licEsc(r.marca||'')}</td><td>${licEsc(r.motivo||'')}</td><td>${licEsc(r.responsavel||'')}</td><td><span class="date-cell">${licEsc(licFmt(r.atualizado_em))}</span></td></tr>`;
+    }).join('')}</tbody></table>` : '<div class="empty">Nenhum produto com esses filtros.</div>';
+  }
+}
+
+async function licMove(id, dest) {
+  const r = licData().find(x=>x.id===id); if (!r) return;
+  const from = licEt(r.etapa), to = licEt(dest); if (from===to) return;
+  const em = new Date().toISOString();
+  const patch = {etapa:to, atualizado_em:em, atualizado_por:licWho(),
+    historico:[...licHist(r), {em, por:licWho(), txt:`Etapa: ${licEtL(from)} → ${licEtL(to)}`}].slice(-40)};
+  const {error} = await sb.from('pd_licitacoes').update(patch).eq('id', id);
+  if (error) { toast('Erro ao mover: '+error.message, true); return; }
+  await loadTable('pd_licitacoes', null, licRender);
+}
+
+function licOpen(id) {
+  const r = id ? licData().find(x=>x.id===id) : null; if (id && !r) return;
+  licEditing = r ? r.id : null;
+  document.getElementById('lic-tag').innerHTML = '<option value="">Sem TAG</option>' + LIC_TAGS.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
+  document.getElementById('lic-etapa').innerHTML = LIC_ETAPAS.map((l,i)=>`<option value="${i+1}">${i+1}. ${l}</option>`).join('');
+  document.getElementById('lic-status').innerHTML = LIC_STATUS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+  const set = (k,v) => { document.getElementById('lic-'+k).value = v; };
+  ['nome','tag','responsavel','motivo','descricao','enquadramento','normas','origem','marca','proximo'].forEach(k => set(k, r ? (r[k]??'') : ''));
+  set('etapa', r ? String(licEt(r.etapa)) : '1'); set('status', r ? (r.status||'') : 'andamento');
+  set('preco', r ? licNumIn(licNum(r.preco)) : ''); set('custo', r ? licNumIn(licNum(r.custo)) : '');
+  document.getElementById('lic-title').textContent = r ? 'Editar produto de licitação' : 'Novo produto de licitação';
+  document.getElementById('lic-del').style.display = r ? '' : 'none';
+  document.getElementById('lic-del').textContent = 'Excluir'; document.getElementById('lic-del').dataset.arm = '';
+  document.getElementById('lic-err').textContent = '';
+  const h = licHist(r).slice(-12).reverse();
+  document.getElementById('lic-hist').innerHTML = r ? `<div>Última atualização: ${licEsc(licFmt(r.atualizado_em))}${r.atualizado_por ? ' por '+licEsc(r.atualizado_por) : ''}</div>` + (h.length ? `<ul>${h.map(x=>`<li>${licEsc(licFmt(x?.em))} · ${licEsc(x?.txt)}${x?.por ? ' · '+licEsc(x.por) : ''}</li>`).join('')}</ul>` : '') : '';
+  document.getElementById('lic-modal').classList.add('open');
+}
+function licClose() { document.getElementById('lic-modal').classList.remove('open'); licEditing = null; }
+function licCalc() {
+  const pr = licToNum(document.getElementById('lic-preco').value);
+  if (pr===null || Number.isNaN(pr)) { document.getElementById('lic-err').textContent = 'Informe o preço de referência para calcular.'; return; }
+  document.getElementById('lic-custo').value = licNumIn(Math.round(pr*LIC_FATOR*100)/100);
+  document.getElementById('lic-err').textContent = '';
+}
+async function licSave() {
+  const g = k => document.getElementById('lic-'+k).value.trim();
+  const v = {nome:g('nome'), tag:g('tag'), responsavel:g('responsavel'), etapa:licEt(g('etapa')), status:g('status'), motivo:g('motivo'),
+    descricao:g('descricao'), enquadramento:g('enquadramento'), normas:g('normas'), origem:g('origem'), marca:g('marca'),
+    preco:licToNum(g('preco')), custo:licToNum(g('custo')), proximo:g('proximo')};
+  const err = m => { document.getElementById('lic-err').textContent = m; };
+  if (Number.isNaN(v.preco) || Number.isNaN(v.custo)) return err('Use só números no preço e no custo (ex.: 36,50).');
+  if (!v.nome) return err('Dê um nome ao produto.');
+  if ((v.status==='pausado' || v.status==='nao_aprovado') && !v.motivo) return err('Informe o motivo do status.');
+  const r = licEditing ? licData().find(x=>x.id===licEditing) : null;
+  if (licEditing && !r) return err('Este produto foi excluído por outra pessoa.');
+  const log = [];
+  if (!r) log.push('Produto cadastrado');
+  else {
+    if (licEt(r.etapa)!==v.etapa) log.push(`Etapa: ${licEtL(licEt(r.etapa))} → ${licEtL(v.etapa)}`);
+    if ((r.status||'')!==v.status) log.push(`Status: ${licStInfo(r.status)[1]} → ${licStInfo(v.status)[1]}`);
+    if ((r.tag||'')!==v.tag) log.push(`TAG: ${licTagInfo(r.tag)[1]} → ${licTagInfo(v.tag)[1]}`);
+    if (licNum(r.custo)!==v.custo) log.push(`Custo-alvo: ${licBrl(licNum(r.custo))||'—'} → ${licBrl(v.custo)||'—'}`);
+    if ((r.marca||'')!==v.marca) log.push(`Marca de referência: ${r.marca||'—'} → ${v.marca||'—'}`);
+    const outros = ['responsavel','motivo','descricao','enquadramento','normas','origem','proximo'].some(k=>(r[k]||'')!==v[k]) || licNum(r.preco)!==v.preco;
+    if (outros) log.push('Dados atualizados');
+    if (!log.length) { licClose(); return; }
+  }
+  const em = new Date().toISOString();
+  const payload = {...v, atualizado_em:em, atualizado_por:licWho(), historico:[...licHist(r), ...log.map(txt=>({em, por:licWho(), txt}))].slice(-40)};
+  const btn = document.getElementById('lic-save'); btn.disabled = true; err('Salvando…');
+  const {error} = r ? await sb.from('pd_licitacoes').update(payload).eq('id', r.id) : await sb.from('pd_licitacoes').insert(payload);
+  btn.disabled = false;
+  if (error) return err('Erro ao salvar: '+error.message);
+  toast(r ? 'Registro atualizado!' : 'Registro salvo!');
+  licClose();
+  await loadTable('pd_licitacoes', null, licRender);
+}
+async function licDelete() {
+  const b = document.getElementById('lic-del');
+  if (!licEditing) return;
+  if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = 'Confirmar exclusão'; return; }
+  const {error} = await sb.from('pd_licitacoes').delete().eq('id', licEditing);
+  if (error) { document.getElementById('lic-err').textContent = 'Erro ao excluir: '+error.message; return; }
+  toast('Registro excluído.'); licClose();
+  await loadTable('pd_licitacoes', null, licRender);
+}
+(function licBind() {
+  const $ = id => document.getElementById(id);
+  $('lic-figs').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; const k = b.dataset.st; licSt = (k==='*' || licSt===k) ? null : k; licRender(licData()); });
+  $('lic-chips').addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if (!b) return; licTag = licTag===b.dataset.tag ? null : b.dataset.tag; licRender(licData()); });
+  const click = e => {
+    const a = e.target.closest('[data-adv]');
+    if (a) { e.stopPropagation(); const r = licData().find(x=>x.id===a.dataset.adv); if (r) licMove(r.id, licEt(r.etapa)+1); return; }
+    const o = e.target.closest('[data-id]'); if (o) licOpen(o.dataset.id);
+  };
+  $('lic-board').addEventListener('click', click); $('lic-lista').addEventListener('click', click);
+  const bd = $('lic-board');
+  bd.addEventListener('dragstart', e => { const c = e.target.closest?.('.lic-card'); if (!c) return; licDragId = c.dataset.id; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', licDragId); } catch(_) {} requestAnimationFrame(()=>c.classList.add('dragging')); });
+  bd.addEventListener('dragover', e => { if (!licDragId) return; const z = e.target.closest?.('.lic-col'); if (!z) return; e.preventDefault(); bd.querySelectorAll('.lic-col.over').forEach(x=>{ if (x!==z) x.classList.remove('over'); }); z.classList.add('over'); });
+  bd.addEventListener('dragleave', e => { const z = e.target.closest?.('.lic-col'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('over'); });
+  bd.addEventListener('drop', e => { const z = e.target.closest?.('.lic-col'); if (!z || !licDragId) return; e.preventDefault(); const id = licDragId; licDragId = null; licMove(id, Number(z.dataset.etapa)); });
+  bd.addEventListener('dragend', () => { licDragId = null; bd.querySelectorAll('.dragging,.over').forEach(x=>x.classList.remove('dragging','over')); });
+  $('lic-modal').addEventListener('click', e => { if (e.target===e.currentTarget) licClose(); });
+})();
 
 // ── Init ──
 checkSession();
